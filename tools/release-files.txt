@@ -5,6 +5,7 @@
 .gitignore
 CHANGELOG.md
 CONTRIBUTING.md
+LICENSE
 README.en.md
 README.md
 SECURITY.md

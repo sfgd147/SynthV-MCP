@@ -36,7 +36,7 @@ def sources():
             or path.is_symlink()
             or path.resolve() != path
             or not path.resolve().is_relative_to(ROOT)
-            or (rel.suffix or rel.name) not in ALLOWED
+            or (name != "LICENSE" and (rel.suffix or rel.name) not in ALLOWED)
         ):
             raise ValueError(f"Unexpected release path {name}")
         raw = path.read_bytes()

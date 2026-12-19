@@ -101,4 +101,6 @@ $sv = ".\.venv\Scripts\python.exe"
 
 [开发及测试](CONTRIBUTING.md) · [发布清单](docs/RELEASE.md) · [技术评估](docs/EVALUATION.md)
 
-本仓库未附带软件许可授权文本。项目所有者可在发布前选择许可条款。
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。该许可适用于本仓库的代码和文档。Synthesizer V 编辑器、歌声数据库和第三方音频各自遵循其原有许可。

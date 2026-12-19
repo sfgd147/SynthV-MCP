@@ -10,6 +10,13 @@ from tools.package import archive, build
 
 
 class Packaging(unittest.TestCase):
+    def test_source_archive_includes_mit_license(self):
+        license_path = Path(__file__).resolve().parents[1] / "LICENSE"
+        expected = license_path.read_text(encoding="utf-8")
+        self.assertTrue(expected.startswith("MIT License\n\nCopyright (c) 2026 sfgd147\n"))
+        with zipfile.ZipFile(io.BytesIO(archive())) as zipped:
+            self.assertEqual(zipped.read(f"SynthV-MCP-{VERSION}/LICENSE"), expected.encode("utf-8"))
+
     def test_reproducible_zip_and_checksum(self):
         first, second = archive(), archive()
         self.assertEqual(first, second)

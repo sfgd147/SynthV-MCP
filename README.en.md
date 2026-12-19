@@ -4,6 +4,8 @@ A local stdio server for Synthesizer V Studio 2 Pro. Edit notes, lyrics, phoneme
 
 [中文说明](README.md) · [Tool reference](docs/TOOLS.md) · [Design and measurements](docs/EVALUATION.md) · [Security](SECURITY.md)
 
+This independent community project does not include the Synthesizer V editor, voice databases or recordings.
+
 ## Install
 
 Use Windows x64 with CPython 3.13 for the tested lock file. Extract the repository to a writable directory and run PowerShell from there.
@@ -56,4 +58,6 @@ Use `edit_project_copy` with `dry_run=true` for mixed changes to a saved file. S
 
 Run `py -3.13 bootstrap.py remove-panel` to remove only the matching v4 script. The command preserves local backups and does not change client settings. See [development](CONTRIBUTING.md) and [release checks](docs/RELEASE.md).
 
-Independent community project. No editor, voice databases, rendered recordings or license grant are included.
+## License
+
+The code and documentation in this repository are available under the [MIT License](LICENSE). The Synthesizer V editor, voice databases and third-party audio remain subject to their respective licenses.
