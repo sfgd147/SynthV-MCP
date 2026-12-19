@@ -36,7 +36,10 @@ class WindowChoice(unittest.TestCase):
         self.win.window_info = lambda h: dict(pid=h * 10, minimized=(h == 9))
 
     def test_no_default_foreground_window(self):
-        result = self.win.describe()
+        jobs = SimpleNamespace(IsProcessInJob=lambda *_: False)
+        with patch.dict(sys.modules, {"win32job": jobs}):
+            result = self.win.describe()
+        self.assertTrue(result["can_launch_from_server"])
         self.assertEqual(len(result["instances"]), 2)
         self.assertTrue(result["requires_pid"])
         with self.assertRaises(BridgeError) as error:
